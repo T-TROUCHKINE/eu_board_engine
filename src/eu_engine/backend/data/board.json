@@ -5,6 +5,7 @@
 	    "loc": [0.3921875, 0.49375],
 	    "owner": "France",
 	    "size": "L",
+	    "on_distant_continent": false,
 	    "explore_to_claim": false
 	}
     ]

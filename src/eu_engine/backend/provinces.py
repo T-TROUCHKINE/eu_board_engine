@@ -1,15 +1,25 @@
 from .data import BOARD_DATA
 
 class Province():
-    def __init__(self, name, loc, owner, size, explore_to_claim):
+    def __init__(self, name, loc, owner, size, on_distant_continent, explore_to_claim):
         self.name = name
         self.loc = loc
         self.owner = owner
         self.size = size
+        self.on_distant_continent = on_distant_continent
         self.explore_to_claim = explore_to_claim
         
         self.unrest = False
         self.occupied = None
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "loc": self.loc,
+            "owner": self.owner,
+            "size": self.size,
+            "explore_to_claim": explore_to_claim
+        }
 
 class Provinces():
     def __init__(self):
@@ -22,6 +32,7 @@ class Provinces():
                     tuple(province["loc"]),
                     province["owner"],
                     province["size"],
+                    province["on_distant_continent"],
                     province["explore_to_claim"],
                 )
             )
