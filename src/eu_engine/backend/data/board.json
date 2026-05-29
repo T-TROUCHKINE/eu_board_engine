@@ -1,0 +1,11 @@
+{
+    "provinces": [
+	{
+	    "name": "Paris",
+	    "loc": [0.3921875, 0.49375],
+	    "owner": "France",
+	    "size": "L",
+	    "explore_to_claim": false
+	}
+    ]
+}
