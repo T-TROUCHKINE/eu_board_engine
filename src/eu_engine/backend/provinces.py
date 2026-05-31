@@ -18,6 +18,7 @@ class Province():
             "loc": self.loc,
             "owner": self.owner,
             "size": self.size,
+            "on_distant_continent": self.on_distant_continent,
             "explore_to_claim": self.explore_to_claim
         }
 

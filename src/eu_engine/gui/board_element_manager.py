@@ -1,3 +1,4 @@
+import json
 import pygame
 import pygame_gui
 
@@ -97,10 +98,17 @@ class BoardElementAdder(pygame_gui.elements.UIAutoResizingContainer):
         self.province_form.process_events(event)
 
 class BoardElementManager(pygame_gui.UIManager):
-    def __init__(self, size, board):
+    def __init__(self, size, board, save_file="data.json"):
         super().__init__(size)
         self.board_elem_adder = None
         self.board = board
+        self.save_file = save_file
+     
+        self.save_btn = pygame_gui.elements.UIButton(
+            relative_rect = pygame.Rect(((size[0] - 50) / 2,0), (50,40)),
+            text = "Save",
+            manager=self,
+        )
         
     def remove_board_elem_adder(self):
         if self.board_elem_adder != None:
@@ -123,9 +131,17 @@ class BoardElementManager(pygame_gui.UIManager):
         if not self.is_mouse_on_board_elem_adder():
             pos = pygame.mouse.get_pos()
             self.draw_board_elem_adder((pos[0] + 20, pos[1] - 20))
-        
+
+    def save_provinces(self):
+        with open(self.save_file, "w") as f:
+            json.dump(self.board.provinces.to_dict(), f)
+        print(f"Data saved in {self.save_file}")
+            
     def process_events(self, event):
-        if event.type == pygame.MOUSEBUTTONUP and event.button == MOUSE_LEFT_BTN:
+        if event.type == pygame_gui.UI_BUTTON_PRESSED:
+            if event.ui_element == self.save_btn:
+                self.save_provinces()
+        if event.type == pygame.MOUSEBUTTONUP and event.button == MOUSE_LEFT_BTN and pygame.key.get_pressed()[pygame.K_LALT]:
             self.display_board_elem_adder()
         if self.board_elem_adder:
             self.board_elem_adder.process_events(event)

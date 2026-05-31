@@ -1,12 +1,1 @@
-{
-    "provinces": [
-	{
-	    "name": "Paris",
-	    "loc": [0.3921875, 0.49375],
-	    "owner": "France",
-	    "size": "Large",
-	    "on_distant_continent": false,
-	    "explore_to_claim": false
-	}
-    ]
-}
+{"provinces": [{"name": "Paris", "loc": [0.3921875, 0.49375], "owner": "France", "size": "Large", "on_distant_continent": false, "explore_to_claim": false}, {"name": "Rennes", "loc": [0.3265624999999999, 0.5018518518518517], "owner": "Nantes", "size": "Small", "on_distant_continent": false, "explore_to_claim": true}, {"name": "Nantes", "loc": [0.3348958333333332, 0.5342592592592591], "owner": "Nantes", "size": "Small", "on_distant_continent": false, "explore_to_claim": true}, {"name": "Champagne", "loc": [0.4280711206896551, 0.48802681992337155], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Orl\u00e9ans", "loc": [0.38389008620689646, 0.5383141762452106], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Berry", "loc": [0.4030172413793102, 0.5565134099616856], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Saintonge", "loc": [0.3499461206896551, 0.5718390804597699], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Poitou", "loc": [0.3706896551724137, 0.579022988505747], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Bourbon", "loc": [0.41567887931034475, 0.575191570881226], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Limousin", "loc": [0.39035560344827575, 0.6101532567049807], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Armagnac", "loc": [0.36476293103448265, 0.6532567049808428], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Toulouse", "loc": [0.3954741379310344, 0.6609195402298849], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Montpellier", "loc": [0.42456896551724127, 0.6666666666666665], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Lyon", "loc": [0.4374999999999999, 0.6015325670498083], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}]}

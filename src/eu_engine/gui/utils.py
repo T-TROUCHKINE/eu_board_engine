@@ -86,7 +86,7 @@ class LabeledDropDown(pygame_gui.elements.UIAutoResizingContainer):
         )
 
     def process_events(self, event):
-        if event.type == pygame_gui.UI_DROP_DOWN_MENU_CHANGED:
+        if event.type == pygame_gui.UI_DROP_DOWN_MENU_CHANGED and event.ui_element == self:
             self.value = event.text
 
     def get_value(self):
