@@ -2,9 +2,9 @@ import pygame
 
 from pathlib import Path
 
-from .utils import load_image
+from ..utils import load_image
 
-from .backend.provinces import PROVINCES
+from ..backend.provinces import PROVINCES
 
 MOUSEWHEEL_CLICK = 1
 SCALE_FACTOR = 0.05
@@ -19,6 +19,7 @@ class Board(pygame.Surface):
         
         self.pos = (0,0)
         self.scale = 1
+        self.provinces = PROVINCES
         
     def event_handler(self, event):
         if event.type == pygame.MOUSEMOTION and event.buttons[MOUSEWHEEL_CLICK]:
@@ -39,7 +40,7 @@ class Board(pygame.Surface):
                 )
         
     def render(self, screen):
-        for province in PROVINCES:
+        for province in self.provinces:
             self.draw_province(province)
         scaled_board = pygame.transform.smoothscale_by(self, self.scale)
         screen.blit(scaled_board, self.pos)

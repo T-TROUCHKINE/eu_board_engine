@@ -18,7 +18,7 @@ class Province():
             "loc": self.loc,
             "owner": self.owner,
             "size": self.size,
-            "explore_to_claim": explore_to_claim
+            "explore_to_claim": self.explore_to_claim
         }
 
 class Provinces():
@@ -47,6 +47,14 @@ class Provinces():
             self.cnt += 1
             return val
         raise StopIteration
-        
+
+    def to_dict(self):
+        d = {"provinces": []}
+        for province in self.provinces:
+            d["provinces"].append(province.to_dict())
+        return d
+
+    def add_province(self, province):
+        self.provinces.append(province)
 
 PROVINCES = Provinces()

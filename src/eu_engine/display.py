@@ -22,7 +22,7 @@ board = Board(screen.get_size(), assets.board_1444)
 
 dbg_font = pygame.font.SysFont("Monospace", 20)
 
-board_element_manager = BoardElementManager(screen.get_size())
+board_element_manager = BoardElementManager(screen.get_size(), board)
 
 while running:
     # limits FPS to 60 and return the number of seconds since last

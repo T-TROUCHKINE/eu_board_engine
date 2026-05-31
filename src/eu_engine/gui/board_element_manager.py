@@ -1,7 +1,9 @@
 import pygame
 import pygame_gui
 
-from .utils import LabeledEntry, LabeledText
+from .utils import LabeledEntry, LabeledText, LabeledDropDown
+
+from ..backend.provinces import PROVINCES, Province
 
 MOUSE_LEFT_BTN = 1
 MENU_LEFT_WIDTH = 200
@@ -21,62 +23,84 @@ class ProvinceForm(pygame_gui.elements.UIAutoResizingContainer):
         self.owner = LabeledEntry("Owner", (0,y), self, manager)
         y += self.owner.rect.height
 
-        # We assume this is created when the mouse is clicked on the
-        # province
-        self.province_pos = pygame.mouse.get_pos()
-        self.province_pos_txt = LabeledText("Location", str(self.province_pos), (0,y), self, manager)
-        y += self.province_pos_txt.rect.height
+        self.size = LabeledDropDown("Size", ["Small", "Large"], (0,y), self, manager)
+        y += self.size.rect.height
 
-        self.sizes = ["Small", "Large"]
-        self.size = pygame_gui.elements.UIDropDownMenu(
-            options_list=self.sizes,
-            starting_option=self.sizes[0],
-            relative_rect = pygame.Rect((0,y), (200,30)),
-            manager=manager,
-            expansion_height_limit=100,
-            container=self,
-        )
+        self.distant = LabeledDropDown("Distant", ["False", "True"], (0,y), self, manager)
+        y += self.distant.rect.height
+
+        self.explore = LabeledDropDown("Explore", ["False", "True"], (0,y), self, manager)
+
+    def process_events(self, event):
+        self.size.process_events(event)
+        self.distant.process_events(event)
+        self.explore.process_events(event)
 
 class BoardElementAdder(pygame_gui.elements.UIAutoResizingContainer):
-    def __init__(self, manager, pos):
+    def __init__(self, manager, pos, board):
         super().__init__(
             relative_rect = pygame.Rect(pos, (50,50)),
             manager = manager,
         )
+        self.board = board
         
-        # self.add_btn = pygame_gui.elements.UIButton(
-        #     relative_rect = pygame.Rect((150,40), (50,40)),
-        #     text = "Add",
-        #     manager=manager,
-        #     container=self,
-        # )
-
         self.board_elements = ["Province", "Trade node", "Religion", "Trade boat"]
-        self.drop_down_menu = pygame_gui.elements.UIDropDownMenu(
-            options_list=self.board_elements,
-            starting_option=self.board_elements[0],
-            relative_rect = pygame.Rect((0,0), (200,40)),
+        self.elements_menu = LabeledDropDown("Type", self.board_elements, (0,0), self, manager)
+        
+        self.add_btn = pygame_gui.elements.UIButton(
+            relative_rect = pygame.Rect((self.elements_menu.get_size()[0],0), (50,40)),
+            text = "Add",
             manager=manager,
-            expansion_height_limit=100,
             container=self,
         )
 
-        self.province_form = ProvinceForm(
-            (0, self.drop_down_menu.rect.height),
-            self,
-            manager
-        )
+        y = self.elements_menu.rect.height
+        self.pos = pygame.mouse.get_pos()
+        self.pos_txt = LabeledText("Location", str(self.pos), (0,y), self, manager)
+        y += self.pos_txt.rect.height
 
-    def get_text(self):
-        return self.txt_entry.get_text()
+        self.province_form = ProvinceForm((0, y), self, manager)
 
     def draw(self, screen):
         pygame.draw.rect(screen, (30,30,30), self.rect)
 
+    def get_board_relative_pos(self, pos):
+        r_x = pos[0] - self.board.pos[0]
+        r_y = pos[1] - self.board.pos[1]
+        return (
+            r_x / self.board.get_width() / self.board.scale,
+            r_y / self.board.get_height() / self.board.scale,
+        )
+        
+    def add_province(self):
+        province = Province(
+            self.province_form.name.get_text(),
+            self.get_board_relative_pos(self.pos),
+            self.province_form.owner.get_text(),
+            self.province_form.size.get_value(),
+            bool(self.province_form.distant.get_value()),
+            bool(self.province_form.explore.get_value())
+        )
+        self.board.provinces.add_province(province)
+        print(province.to_dict())
+        
+    def add_board_element(self):
+        print(self.elements_menu.get_value())
+        if self.elements_menu.get_value() == "Province":
+            self.add_province()
+        
+    def process_events(self, event):
+        if event.type == pygame_gui.UI_BUTTON_PRESSED:
+            if event.ui_element == self.add_btn:
+                self.add_board_element()
+        self.elements_menu.process_events(event)
+        self.province_form.process_events(event)
+
 class BoardElementManager(pygame_gui.UIManager):
-    def __init__(self, size):
+    def __init__(self, size, board):
         super().__init__(size)
         self.board_elem_adder = None
+        self.board = board
         
     def remove_board_elem_adder(self):
         if self.board_elem_adder != None:
@@ -84,7 +108,7 @@ class BoardElementManager(pygame_gui.UIManager):
         
     def draw_board_elem_adder(self, pos):
         self.remove_board_elem_adder()
-        self.board_elem_adder = BoardElementAdder(self, pos)
+        self.board_elem_adder = BoardElementAdder(self, pos, self.board)
 
     def is_mouse_on_board_elem_adder(self):
         if self.board_elem_adder == None:
@@ -101,16 +125,13 @@ class BoardElementManager(pygame_gui.UIManager):
             self.draw_board_elem_adder((pos[0] + 20, pos[1] - 20))
         
     def process_events(self, event):
-        # if event.type == pygame_gui.UI_BUTTON_PRESSED:
-        #     if event.ui_element == self.board_elem_adder.add_btn:
-        #         print(self.board_elem_adder.get_text())
         if event.type == pygame.MOUSEBUTTONUP and event.button == MOUSE_LEFT_BTN:
             self.display_board_elem_adder()
+        if self.board_elem_adder:
+            self.board_elem_adder.process_events(event)
         super().process_events(event)
 
     def draw_ui(self, screen):
         if self.board_elem_adder:
             self.board_elem_adder.draw(screen)
-        super().draw_ui(screen)
-    
-        
+        super().draw_ui(screen)       

@@ -1,1 +1,1 @@
-from .provinces import PROVINCES
+from .provinces import PROVINCES, Province
