@@ -1,1 +1,675 @@
-{"provinces": [{"name": "Paris", "loc": [0.3921875, 0.49375], "owner": "France", "size": "Large", "on_distant_continent": false, "explore_to_claim": false}, {"name": "Rennes", "loc": [0.3265624999999999, 0.5018518518518517], "owner": "Nantes", "size": "Small", "on_distant_continent": false, "explore_to_claim": true}, {"name": "Nantes", "loc": [0.3348958333333332, 0.5342592592592591], "owner": "Nantes", "size": "Small", "on_distant_continent": false, "explore_to_claim": true}, {"name": "Champagne", "loc": [0.4280711206896551, 0.48802681992337155], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Orl\u00e9ans", "loc": [0.38389008620689646, 0.5383141762452106], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Berry", "loc": [0.4030172413793102, 0.5565134099616856], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Saintonge", "loc": [0.3499461206896551, 0.5718390804597699], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Poitou", "loc": [0.3706896551724137, 0.579022988505747], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Bourbon", "loc": [0.41567887931034475, 0.575191570881226], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Limousin", "loc": [0.39035560344827575, 0.6101532567049807], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Armagnac", "loc": [0.36476293103448265, 0.6532567049808428], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Toulouse", "loc": [0.3954741379310344, 0.6609195402298849], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Montpellier", "loc": [0.42456896551724127, 0.6666666666666665], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}, {"name": "Lyon", "loc": [0.4374999999999999, 0.6015325670498083], "owner": "France", "size": "Small", "on_distant_continent": true, "explore_to_claim": true}]}
+{
+  "provinces": [
+    {
+      "name": "Paris",
+      "loc": [
+        0.3921875,
+        0.49375
+      ],
+      "owner": "France",
+      "size": "Large",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Rennes",
+      "loc": [
+        0.3265624999999999,
+        0.5018518518518517
+      ],
+      "owner": "Brittany",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Nantes",
+      "loc": [
+        0.3348958333333332,
+        0.5342592592592591
+      ],
+      "owner": "Brittany",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Champagne",
+      "loc": [
+        0.4280711206896551,
+        0.48802681992337155
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Orléans",
+      "loc": [
+        0.38389008620689646,
+        0.5383141762452106
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Berry",
+      "loc": [
+        0.4030172413793102,
+        0.5565134099616856
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Saintonge",
+      "loc": [
+        0.3499461206896551,
+        0.5718390804597699
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Poitou",
+      "loc": [
+        0.3706896551724137,
+        0.579022988505747
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Bourbon",
+      "loc": [
+        0.41567887931034475,
+        0.575191570881226
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Limousin",
+      "loc": [
+        0.39035560344827575,
+        0.6101532567049807
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Armagnac",
+      "loc": [
+        0.36476293103448265,
+        0.6532567049808428
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Toulouse",
+      "loc": [
+        0.3954741379310344,
+        0.6609195402298849
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Montpellier",
+      "loc": [
+        0.42456896551724127,
+        0.6666666666666665
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Lyon",
+      "loc": [
+        0.4374999999999999,
+        0.6015325670498083
+      ],
+      "owner": "France",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Bordeaux",
+      "loc": [
+        0.3523185483870967,
+        0.6106630824372757
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Maine",
+      "loc": [
+        0.3624999999999999,
+        0.5198412698412697
+      ],
+      "owner": "Englans",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Normandie",
+      "loc": [
+        0.35424107142857125,
+        0.4789682539682538
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Caux",
+      "loc": [
+        0.37053571428571414,
+        0.46349206349206334
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "London",
+      "loc": [
+        0.36026785714285703,
+        0.3920634920634919
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Essex",
+      "loc": [
+        0.3794642857142856,
+        0.3765873015873014
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Oxford",
+      "loc": [
+        0.3441964285714284,
+        0.37222222222222207
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Wessex",
+      "loc": [
+        0.31316964285714277,
+        0.4154761904761903
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Shrewsbury",
+      "loc": [
+        0.32455357142857133,
+        0.34563492063492046
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Wales",
+      "loc": [
+        0.29799107142857134,
+        0.3623015873015871
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Lancashire",
+      "loc": [
+        0.32209821428571417,
+        0.30992063492063476
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "York",
+      "loc": [
+        0.33660714285714277,
+        0.30079365079365067
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Northumberland",
+      "loc": [
+        0.33080357142857125,
+        0.2619047619047618
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Pale",
+      "loc": [
+        0.26026785714285705,
+        0.313095238095238
+      ],
+      "owner": "England",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Laighin",
+      "loc": [
+        0.2553571428571428,
+        0.34484126984126967
+      ],
+      "owner": "Leinster",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Mhumhain",
+      "loc": [
+        0.2330357142857142,
+        0.35873015873015857
+      ],
+      "owner": "Desmond",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Ulaidh",
+      "loc": [
+        0.25312499999999993,
+        0.26587301587301576
+      ],
+      "owner": "Tyrone",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Ayrshire",
+      "loc": [
+        0.28883928571428563,
+        0.25317460317460305
+      ],
+      "owner": "Scotland",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Perth",
+      "loc": [
+        0.3022321428571427,
+        0.21031746031746026
+      ],
+      "owner": "Scotland",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Aberdeen",
+      "loc": [
+        0.3232142857142856,
+        0.19166666666666657
+      ],
+      "owner": "Scotland",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Lothian",
+      "loc": [
+        0.31339285714285703,
+        0.23809523809523803
+      ],
+      "owner": "Scotland",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Anjou",
+      "loc": [
+        0.36093749999999986,
+        0.5460317460317459
+      ],
+      "owner": "Provence",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Provence",
+      "loc": [
+        0.4546874999999998,
+        0.6813492063492061
+      ],
+      "owner": "Provence",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Navarra",
+      "loc": [
+        0.3353587962962962,
+        0.6682098765432097
+      ],
+      "owner": "Navarra",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Zaragoza",
+      "loc": [
+        0.35815429687499983,
+        0.7139756944444442
+      ],
+      "owner": "Aragon",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Barcelona",
+      "loc": [
+        0.40087890624999983,
+        0.7196180555555552
+      ],
+      "owner": "Aragon",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Valencia",
+      "loc": [
+        0.3564453124999999,
+        0.7677951388888886
+      ],
+      "owner": "Aragon",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Baleares",
+      "loc": [
+        0.4099121093749999,
+        0.7799479166666663
+      ],
+      "owner": "Aragon",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Sardenya",
+      "loc": [
+        0.5036621093749999,
+        0.8029513888888887
+      ],
+      "owner": "Aragon",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Palermo",
+      "loc": [
+        0.5520019531249998,
+        0.8498263888888886
+      ],
+      "owner": "Aragon",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Mesina",
+      "loc": [
+        0.5837402343749998,
+        0.8515624999999998
+      ],
+      "owner": "Aragon",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Malta",
+      "loc": [
+        0.5776367187499998,
+        0.9014756944444442
+      ],
+      "owner": "Aragon",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Madrid",
+      "loc": [
+        0.3066406249999999,
+        0.7426215277777776
+      ],
+      "owner": "Castile",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Burgos",
+      "loc": [
+        0.3027343749999999,
+        0.6905381944444442
+      ],
+      "owner": "Castile",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Murcia",
+      "loc": [
+        0.3400878906249999,
+        0.8259548611111109
+      ],
+      "owner": "Castile",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Salamanca",
+      "loc": [
+        0.2687988281249999,
+        0.7304687499999998
+      ],
+      "owner": "Castile",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Galicia",
+      "loc": [
+        0.24438476562499992,
+        0.636284722222222
+      ],
+      "owner": "Castile",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Badajoz",
+      "loc": [
+        0.2668457031249999,
+        0.7912326388888886
+      ],
+      "owner": "Castile",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Cordoba",
+      "loc": [
+        0.28906249999999994,
+        0.8120659722222219
+      ],
+      "owner": "Castile",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Sevilla",
+      "loc": [
+        0.26831054687499994,
+        0.8272569444444442
+      ],
+      "owner": "Castile",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Granada",
+      "loc": [
+        0.3044433593749999,
+        0.8320312499999998
+      ],
+      "owner": "Granada",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Gibraltar",
+      "loc": [
+        0.27563476562499994,
+        0.8585069444444442
+      ],
+      "owner": "Granada",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Lisboa",
+      "loc": [
+        0.22558593749999994,
+        0.7764756944444441
+      ],
+      "owner": "Portugal",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Porto",
+      "loc": [
+        0.23388671874999992,
+        0.7170138888888886
+      ],
+      "owner": "Portugal",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Beira",
+      "loc": [
+        0.24633789062499994,
+        0.747395833333333
+      ],
+      "owner": "Portugal",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Kobenhavn",
+      "loc": [
+        0.5479525862068965,
+        0.2629310344827585
+      ],
+      "owner": "Denmark",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    },
+    {
+      "name": "Ostjylland",
+      "loc": [
+        0.5183189655172412,
+        0.24233716475095776
+      ],
+      "owner": "Denmark",
+      "size": "Small",
+      "on_distant_continent": false,
+      "explore_to_claim": false
+    }
+  ]
+}
