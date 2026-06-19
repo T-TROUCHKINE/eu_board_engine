@@ -79,8 +79,10 @@ class BoardElementAdder(pygame_gui.elements.UIAutoResizingContainer):
             self.get_board_relative_pos(self.pos),
             self.province_form.owner.get_text(),
             self.province_form.size.get_value(),
-            bool(self.province_form.distant.get_value()),
-            bool(self.province_form.explore.get_value())
+            # Little trick for converting the string "True" into a
+            # bool True
+            self.province_form.distant.get_value() == "True",
+            self.province_form.explore.get_value() == "True"
         )
         self.board.provinces.add_province(province)
         print(province.to_dict())
