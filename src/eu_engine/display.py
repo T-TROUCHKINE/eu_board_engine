@@ -4,7 +4,8 @@ from pathlib import Path
 
 from .assets import assets
 from .board import Board
-from .gui.board_element_manager import BoardElementManager
+# from .gui.board_element_manager import BoardElementManager
+from .gui.scenario_builder.scenario_builder import ScenarioBuilder
 
 def get_dbg_info():
     s = str(pygame.mouse.get_pos())
@@ -22,7 +23,7 @@ board = Board(screen.get_size(), assets.board_1444)
 
 dbg_font = pygame.font.SysFont("Monospace", 20)
 
-board_element_manager = BoardElementManager(screen.get_size(), board)
+gui_manager = ScenarioBuilder(screen.get_size())
 
 while running:
     # limits FPS to 60 and return the number of seconds since last
@@ -35,9 +36,9 @@ while running:
         if event.type == pygame.QUIT:
             running = False            
         board.event_handler(event)
-        board_element_manager.process_events(event)
+        gui_manager.process_events(event)
         
-    board_element_manager.update(time_delta)
+    gui_manager.update(time_delta)
         
     # fill the screen with a color to wipe away anything from last frame
     screen.fill("black")
@@ -47,7 +48,7 @@ while running:
     
     txt_surface = dbg_font.render(get_dbg_info(), False, (255,0,0))
     screen.blit(txt_surface, (0,0))
-    board_element_manager.draw_ui(screen)
+    gui_manager.draw_ui(screen)
 
     # flip() the display to put your work on screen
     pygame.display.flip()
