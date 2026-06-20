@@ -1,0 +1,49 @@
+{
+    "provinces": [
+	{
+	    "name": "Granada",
+	    "religion": "Muslim",
+	    "capital": "Granada"
+	},
+	{
+	    "name": "Aragon",
+	    "religion": "Catholic",
+	    "capital": "Valencia"
+	},
+	{
+	    "name": "Navarra",
+	    "religion": "Catholic",
+	    "capital": "Navarra"
+	},
+	{
+	    "name": "Brittany",
+	    "religion": "Catholic",
+	    "capital": "Nantes"
+	},
+	{
+	    "name": "Castile",
+	    "religion": "Catholic",
+	    "capital": "Madrid"
+	},
+	{
+	    "name": "England",
+	    "religion": "Catholic",
+	    "capital": "London"
+	},
+	{
+	    "name": "Desmond",
+	    "religion": "Catholic",
+	    "capital": "Mhumhain"
+	},
+	{
+	    "name": "Leinster",
+	    "religion": "Catholic",
+	    "capital": "Laighin"
+	},
+	{
+	    "name": "Tyrone",
+	    "religion": "Catholic",
+	    "capital": "Laighin"
+	},
+    ]
+  }
